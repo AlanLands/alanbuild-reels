@@ -5,7 +5,7 @@ that [HyperFrames](https://hyperframes.heygen.com) renders frame by frame into a
 the motion is a paused [GSAP](https://gsap.com) timeline, the look is plain CSS, and the sound is a mixed track of
 real recorded sounds.
 
-**Latest, "9 glass buttons you can make with Claude":** open [`21-nine-glass-buttons/buttons.html`](21-nine-glass-buttons/buttons.html) (download it and open in Chrome or Edge; notes in the [folder README](21-nine-glass-buttons)).
+**Latest, "Left: CSS blur. Right: real glass.":** open [`22-blur-vs-glass/compare.html`](22-blur-vs-glass/compare.html) (download the folder and open it in Chrome or Edge; notes in the [folder README](22-blur-vs-glass)).
 
 | Folder | Reel | Length |
 |---|---|---|
@@ -21,6 +21,8 @@ real recorded sounds.
 | [`15-glass-sliders/`](15-glass-sliders) | "6 glass sliders. Free.": six liquid-glass slider thumbs (clear, neon, bouncy, frosted, deep lens, tiny), 4 lines of CSS each plus one shared SVG lens; all six, draggable, in `sliders.html` | 12.6 s |
 | [`16-glass-dashboard/`](16-glass-dashboard) | "Glass card. 3 lines of CSS + 1 lens.": a stat card that goes clear, gets a shiny edge and bends what is behind it (SVG displacement map in `backdrop-filter`); copyable demo in `dashboard.html`, lens maps for other sizes with `mkmap.py` | 19.4 s |
 | [`17-view-transition/`](17-view-transition) | "Page transition. 2 lines of CSS.": cross-document View Transitions: `@view-transition { navigation: auto; }` fades between pages, one shared `view-transition-name` morphs the image; the working two-page demo (no JavaScript) is in `demo/`, the reel itself re-creates the browser's 0.25 s transition with GSAP | 18.3 s |
+| [`21-nine-glass-buttons/`](21-nine-glass-buttons) | "Glass buttons you can make with Claude": nine glass buttons in one HTML file, `buttons.html` | 30.7 s |
+| [`22-blur-vs-glass/`](22-blur-vs-glass) | "Left: CSS blur. Right: real glass.": the same card with `backdrop-filter: blur()` vs an SVG lens, slider and 5 backgrounds in `compare.html` | 22.9 s |
 
 ## Render one
 
