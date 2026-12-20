@@ -5,7 +5,7 @@ that [HyperFrames](https://hyperframes.heygen.com) renders frame by frame into a
 the motion is a paused [GSAP](https://gsap.com) timeline, the look is plain CSS, and the sound is a mixed track of
 real recorded sounds.
 
-**Latest, "Left: CSS blur. Right: real glass.":** open [`22-blur-vs-glass/compare.html`](22-blur-vs-glass/compare.html) (download the folder and open it in Chrome or Edge; notes in the [folder README](22-blur-vs-glass)).
+**Latest, "Your corners are wrong. 1 line of CSS fixes them.":** open [`24-nested-corners/corners.html`](24-nested-corners/corners.html) (download the folder and open it in any browser; notes in the [folder README](24-nested-corners)).
 
 | Folder | Reel | Length |
 |---|---|---|
@@ -23,6 +23,8 @@ real recorded sounds.
 | [`17-view-transition/`](17-view-transition) | "Page transition. 2 lines of CSS.": cross-document View Transitions: `@view-transition { navigation: auto; }` fades between pages, one shared `view-transition-name` morphs the image; the working two-page demo (no JavaScript) is in `demo/`, the reel itself re-creates the browser's 0.25 s transition with GSAP | 18.3 s |
 | [`21-nine-glass-buttons/`](21-nine-glass-buttons) | "Glass buttons you can make with Claude": nine glass buttons in one HTML file, `buttons.html` | 30.7 s |
 | [`22-blur-vs-glass/`](22-blur-vs-glass) | "Left: CSS blur. Right: real glass.": the same card with `backdrop-filter: blur()` vs an SVG lens, slider and 5 backgrounds in `compare.html` | 22.9 s |
+| [`23-glass-components/`](23-glass-components) | "8 liquid glass components": button, switch, slider, tabs, card, search bar, toast and dock, each plain HTML + CSS with an SVG lens; click them in `components.html` (Chrome or Edge) | 33.2 s |
+| [`24-nested-corners/`](24-nested-corners) | "Your corners are wrong. 1 line of CSS fixes them.": inner radius = outer radius - padding, `border-radius: calc(var(--r) - var(--p))`; sliders for radius and padding in `corners.html` | 35.3 s |
 
 ## Render one
 

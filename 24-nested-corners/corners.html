@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested corners: inner radius = outer radius - padding</title>
+<style>
+/* ---------- the part to copy ---------- */
+.card { --r: 32px; --p: 12px; padding: var(--p); border-radius: var(--r); }
+.card > * { border-radius: var(--r); }                                       /* wrong: the same radius inside */
+.card.fix > * { border-radius: calc(var(--r) - var(--p)); }                    /* the one line */
+.card.fix.safe > * { border-radius: max(8px, calc(var(--r) - var(--p))); }     /* when the padding is bigger than the radius */
+
+/* ---------- demo styling ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; color: #14140f;
+  background: radial-gradient(circle, rgba(31,77,18,0.22) 1.2px, transparent 1.6px) 0 0 / 24px 24px, #faf7f2; }
+main { width: min(92vw, 380px); padding: 32px 0; display: grid; gap: 16px; }
+h1 { margin: 0; font: 700 34px/1.1 Georgia, serif; letter-spacing: -0.02em; }
+h1 + p { margin: -8px 0 4px; font-size: 17px; }
+.card { width: 300px; height: 310px; justify-self: center; display: flex; flex-direction: column; gap: 10px; background: #17360f; box-shadow: 0 8px 18px rgba(20,40,20,0.28); }
+.shot { flex: 1; min-height: 0; background: linear-gradient(150deg, #e3f5d3, #8fd063); }
+.txt { flex: none; height: 54px; padding: 0 8px; display: flex; flex-direction: column; justify-content: center; color: #f4f1e8; border-radius: 0 !important; }
+.txt b { font-size: 23px; letter-spacing: -0.03em; } .txt span { font-size: 15.5px; opacity: 0.72; }
+.btn { flex: none; height: 76px; border: 0; background: #a6ef6f; color: #14140f; font: 800 26px system-ui, sans-serif; letter-spacing: -0.03em; cursor: pointer; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; font-weight: 600; }
+label input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #2f7a16; }
+label.chk { grid-template-columns: auto 1fr; cursor: pointer; } label.chk input { width: 20px; height: 20px; accent-color: #2f7a16; }
+code { font: 600 14px ui-monospace, Menlo, monospace; }
+#out { margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid #14140f; font-weight: 600; line-height: 1.45; }
+#out b.bad { color: #f0421c; } #out b.ok { color: #12a150; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nested corners</h1>
+  <p>inner radius = outer radius &minus; padding</p>
+  <div class="card" id="card">
+    <div class="shot"></div>
+    <div class="txt"><b>Pro plan</b><span>$12 a month</span></div>
+    <button class="btn" id="btn" type="button">Upgrade</button>
+  </div>
+  <label>Outer radius <output id="ro">32px</output><input id="r" type="range" min="0" max="64" value="32"></label>
+  <label>Padding <output id="po">12px</output><input id="p" type="range" min="0" max="48" value="12"></label>
+  <label class="chk"><input id="fix" type="checkbox"> <span>Fix: <code>calc(var(--r) - var(--p))</code></span></label>
+  <label class="chk"><input id="safe" type="checkbox"> <span><code>max(8px, &hellip;)</code> for padding bigger than the radius</span></label>
+  <p id="out" aria-live="polite"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), card = $("card");
+function update() {
+  const R = +$("r").value, P = +$("p").value;
+  card.style.setProperty("--r", R + "px"); card.style.setProperty("--p", P + "px");
+  $("safe").disabled = !$("fix").checked;
+  card.classList.toggle("fix", $("fix").checked); card.classList.toggle("safe", $("fix").checked && $("safe").checked);
+  $("ro").value = R + "px"; $("po").value = P + "px";
+  const inner = parseFloat(getComputedStyle($("btn")).borderBottomLeftRadius);          // what the browser really uses
+  const corner = P * Math.SQRT2 + (inner - R) * (Math.SQRT2 - 1);                          // gap along the corner's diagonal
+  const even = Math.abs(corner - P) < 0.5;
+  $("out").innerHTML = `Button radius: <b>${+inner.toFixed(1)}px</b><br>Gap: ${P}px on the sides, <b class="${even ? "ok" : "bad"}">${+corner.toFixed(1)}px</b> in the corner`;
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", update));
+$("btn").onclick = () => { $("fix").checked = !$("fix").checked; update(); };   // the button toggles the fix too
+update();
+</script>
+</body>
+</html>
