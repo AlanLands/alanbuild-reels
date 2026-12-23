@@ -5,7 +5,7 @@ that [HyperFrames](https://hyperframes.heygen.com) renders frame by frame into a
 the motion is a paused [GSAP](https://gsap.com) timeline, the look is plain CSS, and the sound is a mixed track of
 real recorded sounds.
 
-**Latest, "Your corners are wrong. 1 line of CSS fixes them.":** open [`24-nested-corners/corners.html`](24-nested-corners/corners.html) (download the folder and open it in any browser; notes in the [folder README](24-nested-corners)).
+**Latest, "Your play button is off-centre. 1 line of CSS fixes it.":** open [`25-play-button/play.html`](25-play-button/play.html) (download the folder and open it in any browser; notes in the [folder README](25-play-button)).
 
 | Folder | Reel | Length |
 |---|---|---|
@@ -25,6 +25,7 @@ real recorded sounds.
 | [`22-blur-vs-glass/`](22-blur-vs-glass) | "Left: CSS blur. Right: real glass.": the same card with `backdrop-filter: blur()` vs an SVG lens, slider and 5 backgrounds in `compare.html` | 22.9 s |
 | [`23-glass-components/`](23-glass-components) | "8 liquid glass components": button, switch, slider, tabs, card, search bar, toast and dock, each plain HTML + CSS with an SVG lens; click them in `components.html` (Chrome or Edge) | 33.2 s |
 | [`24-nested-corners/`](24-nested-corners) | "Your corners are wrong. 1 line of CSS fixes them.": inner radius = outer radius - padding, `border-radius: calc(var(--r) - var(--p))`; sliders for radius and padding in `corners.html` | 35.3 s |
+| [`25-play-button/`](25-play-button) | "Your play button is off-centre. 1 line of CSS fixes it.": a triangle balances 1/3 of the way in, so `translate: calc(100% / 6)` centres it; size slider and live corner distances in `play.html` | 38.9 s |
 
 ## Render one
 

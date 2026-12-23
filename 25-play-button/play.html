@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play button: centre the triangle, not its box</title>
+<style>
+/* ---------- the part to copy ---------- */
+.play { display: grid; place-items: center; border-radius: 50%; }   /* centres the icon's box */
+.play svg { width: 37.5%; }                                         /* viewBox cropped to the triangle: 100% = the triangle's width */
+.play.fix svg { translate: calc(100% / 6); }                        /* the one line */
+
+/* ---------- demo styling ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; color: #14140f;
+  background: radial-gradient(circle, rgba(31,77,18,0.22) 1.2px, transparent 1.6px) 0 0 / 24px 24px, #faf7f2; }
+main { width: min(92vw, 380px); padding: 32px 0; display: grid; gap: 16px; }
+h1 { margin: 0; font: 700 34px/1.1 Georgia, serif; letter-spacing: -0.02em; }
+h1 + p { margin: -8px 0 4px; font-size: 17px; }
+.stage { height: 330px; display: grid; place-items: center; }
+.play { width: var(--s, 192px); height: var(--s, 192px); padding: 0; border: 0; background: #17360f; box-shadow: 0 8px 18px rgba(20,40,20,0.28); cursor: pointer; }
+.play svg { display: block; fill: #a6ef6f; outline: 1px dashed rgba(255,255,255,0.55); }   /* the dashed line is the icon's box */
+.play.pad svg { width: 62.5%; }                                     /* same triangle, 24px of empty box on each side */
+label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; font-weight: 600; }
+label input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #2f7a16; }
+label.chk { grid-template-columns: auto 1fr; cursor: pointer; } label.chk input { width: 20px; height: 20px; accent-color: #2f7a16; }
+code { font: 600 14px ui-monospace, Menlo, monospace; }
+#out { margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid #14140f; font-weight: 600; line-height: 1.45; }
+#out b.bad { color: #f0421c; } #out b.ok { color: #12a150; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play button</h1>
+  <p>Centre the triangle, not its box.</p>
+  <div class="stage">
+    <button class="play" id="play" type="button" aria-label="Play (click to switch the fix on and off)">
+      <svg id="icon" viewBox="0 0 72 83" aria-hidden="true"><path d="M0 0 72 41.5 0 83z"/></svg>
+    </button>
+  </div>
+  <label>Button size <output id="so">192px</output><input id="s" type="range" min="48" max="320" value="192"></label>
+  <label class="chk"><input id="fix" type="checkbox"> <span>Fix: <code>translate: calc(100% / 6)</code></span></label>
+  <label class="chk"><input id="pad" type="checkbox"> <span>Icon box not cropped (the catch)</span></label>
+  <p id="out" aria-live="polite"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), play = $("play"), icon = $("icon");
+function update() {
+  const size = +$("s").value, pad = $("pad").checked;
+  play.style.setProperty("--s", size + "px"); $("so").value = size + "px";
+  play.classList.toggle("fix", $("fix").checked); play.classList.toggle("pad", pad);
+  icon.setAttribute("viewBox", pad ? "-24 0 120 83" : "0 0 72 83");
+  // measure what the browser really drew: each corner's distance to the circle's edge
+  const b = play.getBoundingClientRect(), i = icon.getBoundingClientRect(), r = b.width / 2, cx = b.left + r, cy = b.top + r;
+  const w = i.width * (pad ? 72 / 120 : 1), left = i.left + (i.width - w) / 2;
+  const gap = (x, y) => r - Math.hypot(x - cx, y - cy);
+  const tip = gap(left + w, i.top + i.height / 2), back = gap(left, i.top);
+  const even = Math.abs(tip - back) < Math.max(0.5, size / 200);
+  const f = n => +n.toFixed(1) + "px";
+  $("out").innerHTML = `Moved by: <b>${f(i.left + i.width / 2 - cx)}</b><br>Tip to the edge: <b>${f(tip)}</b><br>Back corners to the edge: <b class="${even ? "ok" : "bad"}">${f(back)}</b>`;
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", update));
+play.onclick = () => { $("fix").checked = !$("fix").checked; update(); };   // the button toggles the fix too
+update();
+</script>
+</body>
+</html>
