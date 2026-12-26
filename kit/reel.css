@@ -1,0 +1,70 @@
+@font-face { font-family: "SF"; src: url('assets/fonts/SFNS.ttf') format('truetype'); font-weight: 1 1000; }
+@font-face { font-family: "SFMono"; src: url('assets/fonts/SFNSMono.ttf') format('truetype'); font-weight: 1 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f4f4ef; }
+/* The component's numbers are plain custom properties, so one tween moves the component, the chips and the digits.
+   Kit properties: --ok = the value chips turn green, --dx = where the divider is (px), --cl = close-up mask (px), --k = keyword swap 0..1. */
+#root { position: relative; width: 100%; height: 100%; font-family: "SF"; color: #14140f; __V1__ --ok: 0; }
+/* light studio page: bright in the middle where the component sits, sage at the top and bottom */
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(90% 44% at 50% 49%, #fcfcf9 0%, #f4f4ef 60%, rgba(244,244,239,0) 100%),
+  linear-gradient(180deg, #bfd0b8 0%, #e9ede4 21%, #f4f4ef 50%, #e9ede4 79%, #b9cbb1 100%); }
+.scene { position: absolute; inset: 0; }
+#Ain { position: absolute; inset: 0; __V0__ --k: 0; }
+/* close-up mask: in the close-up everything below --cl fades out, so the labels stand on the page */
+#cc { position: absolute; inset: 0; --cl: 2400; -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--cl) * 1px - 50px), transparent calc(var(--cl) * 1px)); mask-image: linear-gradient(to bottom, #000 calc(var(--cl) * 1px - 50px), transparent calc(var(--cl) * 1px)); }
+/* the camera. Two copies of the component: #lb (left of the divider) is live, #la (right of it) always has the fix. */
+#cam { position: absolute; inset: 0; --dx: 540; }
+.ly { position: absolute; inset: 0; }
+#la { clip-path: inset(0 0 0 calc(var(--dx) * 1px)); }
+#lb { clip-path: inset(0 calc(1080px - var(--dx) * 1px) 0 0); }
+.slot { position: absolute; left: __L__px; top: __T__px; width: __SW__px; height: __SH__px; }
+.zc { zoom: __ZC__; } .cw { width: __W__px; } .fx { __V1__ }
+.stk { display: grid; } .stk > * { grid-area: 1 / 1; }
+#lvA, .wa { opacity: 0; }
+#dv { position: absolute; left: calc(var(--dx) * 1px); top: __DVT__px; width: 0; height: __DVH__px; }
+#dv i { position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: #14140f; }
+#dv b { position: absolute; left: -42px; top: __DVB__px; width: 84px; height: 84px; border-radius: 50%; background: #fff; border: 4px solid #14140f; display: grid; place-items: center; }
+#dv svg { width: 46px; height: 46px; display: block; }
+#cur { position: absolute; left: 0; top: 0; width: 76px; height: 76px; }
+/* all text sits inside the IG text box x 135-945 / y 420-1470 */
+.tt { position: absolute; left: 135px; width: 810px; top: 428px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 80px; line-height: 92px; font-weight: 850; letter-spacing: -0.045em; white-space: nowrap; }
+.tt.one { height: 110px; }
+b.ok { color: #0e8f45; } b.bad { color: #f0421c; }
+.repo { color: #10120e; background: #a6ef6f; border-radius: 20px; padding: 0 20px; }
+#t7 { font-size: 80px; line-height: 92px; }
+.s7 { display: flex; align-items: center; gap: 16px; font-size: 46px; line-height: 80px; font-weight: 750; letter-spacing: -0.03em; color: #1f4d12; }
+#lg { width: 64px; height: 64px; border-radius: 50%; background: #fbfdf8; box-shadow: 0 0 0 2px rgba(31,77,18,0.25); }
+#lg svg { width: 100%; height: 100%; display: block; }
+/* titles for the close-up: on the page, under the detail */
+.lz { position: absolute; left: 135px; width: 810px; top: 884px; display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap; }
+.lz .ar { display: block; width: 40px; height: 64px; margin: 0 auto 8px; }
+.lz .big { font-weight: 850; letter-spacing: -0.05em; }
+.lz .sub { font-weight: 800; letter-spacing: -0.04em; }
+#t3 { top: 956px; }
+#t2a, #t2b, #t3, #t4, #t5, #t7, #ch, #tw, #tk, #kc, .lc, #sv, .cap { opacity: 0; }
+/* under the component: the two labels of the hook, then the value chips of the fix */
+#nb, #ch { position: absolute; left: 135px; width: 810px; top: 1262px; height: 92px; display: flex; }
+.nl { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 12px; line-height: 92px; font-weight: 750; letter-spacing: -0.03em; white-space: nowrap; }
+.chip { flex: 1; display: flex; align-items: center; justify-content: center; gap: 18px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.v { flex: none; min-width: 3.3em; height: 1.57em; padding: 0 0.55em; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 3px solid; background: color-mix(in srgb, #12a150 calc(var(--ok) * 100%), #fff); color: color-mix(in srgb, #fff calc(var(--ok) * 100%), #14140f); border-color: color-mix(in srgb, #12a150 calc(var(--ok) * 100%), #14140f); }
+/* a value that rolls: the strip moves by --o lines */
+.odo { display: block; height: 1.4em; line-height: 1.4; overflow: hidden; }   /* 1.4em rows: a descender (p, y, g) stays inside its own row */
+.odo > span { display: block; transform: translateY(calc(var(--o) * -1.4em)); }
+.odo b { display: block; height: 1.4em; font-weight: inherit; text-align: center; white-space: nowrap; }
+/* scene 5: the wall. Real components on a tilted plane, faded out at the top and bottom. */
+#wm { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 640px, #000 860px, #000 1500px, transparent 1790px); mask-image: linear-gradient(to bottom, transparent 640px, #000 860px, #000 1500px, transparent 1790px); }
+#wall { position: absolute; left: -351px; top: -245px; width: 1782px; display: grid; grid-template-columns: repeat(4, 412.5px); gap: 44px; align-items: start; }
+.wz { zoom: __WZ__; __V0__ }
+/* scene 6: the line */
+.code { position: absolute; left: 135px; width: 810px; top: 640px; border-radius: 40px; background: #10120e; color: #e9f5df; padding: 38px 40px; }
+.code code { display: block; font-family: "SFMono"; font-size: inherit; line-height: inherit; font-weight: 600; letter-spacing: -0.02em; white-space: pre; }
+.hl { border-radius: 10px; padding: 3px 8px; margin: 0 -8px; } .sc { margin-left: 10px; }
+#lg3 { position: absolute; left: 135px; width: 810px; height: 76px; display: flex; justify-content: center; gap: 18px; }
+.lc { flex: 0 1 auto; min-width: 210px; padding: 0 30px; height: 76px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); display: flex; align-items: center; justify-content: center; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; }
+#sv { position: absolute; left: 345px; width: 390px; height: 100px; border-radius: 999px; background: #1f4d12; color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+#sv svg { width: 46px; height: 46px; display: block; }
+/* captions */
+.cap { position: absolute; left: 135px; width: 810px; top: 1384px; height: 76px; display: flex; justify-content: center; }
+.cpi { display: flex; align-items: center; height: 76px; padding: 0 26px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); font-size: 40px; font-weight: 700; letter-spacing: -0.02em; color: #70746b; white-space: nowrap; }
+.cpi span { padding: 3px 7px; border-radius: 10px; }
