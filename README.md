@@ -5,7 +5,7 @@ that [HyperFrames](https://hyperframes.heygen.com) renders frame by frame into a
 the motion is a paused [GSAP](https://gsap.com) timeline, the look is plain CSS, and the sound is a mixed track of
 real recorded sounds.
 
-**Latest, "Your card shadow is too dark. 1 line of CSS fixes it.":** open [`26-card-shadow/shadow.html`](26-card-shadow/shadow.html) (download the folder and open it in any browser; notes in the [folder README](26-card-shadow)).
+**Daily reels, 27 onward ("Your X is wrong. 1 line of CSS fixes it."):** every folder from [`27-hover-scale/`](27-hover-scale) on has one demo page named after the folder, for example [`27-hover-scale/hover-scale.html`](27-hover-scale/hover-scale.html). Download it and open it in any browser. These reels are built from one config file each by the builder in [`kit/`](kit).
 
 | Folder | Reel | Length |
 |---|---|---|
@@ -27,6 +27,11 @@ real recorded sounds.
 | [`24-nested-corners/`](24-nested-corners) | "Your corners are wrong. 1 line of CSS fixes them.": inner radius = outer radius - padding, `border-radius: calc(var(--r) - var(--p))`; sliders for radius and padding in `corners.html` | 35.3 s |
 | [`25-play-button/`](25-play-button) | "Your play button is off-centre. 1 line of CSS fixes it.": a triangle balances 1/3 of the way in, so `translate: calc(100% / 6)` centres it; size slider and live corner distances in `play.html` | 38.9 s |
 | [`26-card-shadow/`](26-card-shadow) | "Your card shadow is too dark. 1 line of CSS fixes it.": 25% black with a 4px blur leaves a hard, dark edge; `box-shadow: 0 8px 24px rgb(0 0 0 / 8%)` lifts the card; before / after buttons, sliders for the black, the blur and the offset, and a dark-page switch in `shadow.html` | 22.0 s |
+| [`27-hover-scale/`](27-hover-scale) | "Your hover grows too much. 1 line of CSS fixes it.": `.card:hover { transform: scale(1.02); }`; before / after demo in `hover-scale.html` | 23.3 s |
+| [`28-button-padding/`](28-button-padding) | "Your button is too cramped. 1 line of CSS fixes it.": `.btn { padding: 12px 24px; }`; before / after demo in `button-padding.html` | 22.3 s |
+| [`29-headline-balance/`](29-headline-balance) | "Your headline has one lonely word. 1 line of CSS fixes it.": `h1, h2, h3 { text-wrap: balance; }`; before / after demo in `headline-balance.html` | 23.6 s |
+| [`30-pill-egg/`](30-pill-egg) | "Your pill button is an egg. 1 line of CSS fixes it.": `.btn { border-radius: 999px; }`; before / after demo in `pill-egg.html` | 23.7 s |
+| [`31-line-height/`](31-line-height) | "Your text is hard to read. 1 line of CSS fixes it.": `p { line-height: 1.6; }`; before / after demo in `line-height.html` | 22.5 s |
 
 ## Render one
 

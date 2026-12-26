@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your text is hard to read. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 464px; display: grid; place-items: center; }
+.cw { width: 340px; zoom: 1.4; --lh: 1.2; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.art { width: 340px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.cv { position: relative; height: 72px; border-radius: 22px 22px 0 0; overflow: hidden; background: var(--c1); }
+.cv::before, .cv::after { content: ""; position: absolute; border-radius: 50%; }
+.cv::before { left: 6px; top: 28px; width: 116px; height: 116px; background: var(--c2); }
+.cv::after { left: 216px; top: -42px; width: 92px; height: 92px; background: var(--c3); }
+.bd { padding: 16px 24px 24px; }
+.art h3 { font-size: 21px; line-height: 26px; font-weight: 800; letter-spacing: -0.025em; white-space: nowrap; }
+.art p { margin-top: 8px; font-size: 16px; line-height: var(--lh); font-weight: 450; color: #3b3f37; text-align: left; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your text is hard to read.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="art"><div class="cv" style="--c1:#1f4d12;--c2:#a6ef6f;--c3:#7cc552"></div><div class="bd"><h3>Why white space matters</h3><p>White space is not empty space. It tells the reader where one idea ends and the next one begins. Give your text room and people will read to the last line.</p></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Spacing <input type="range" id="s_lh" min="1.2" max="2.4" step="0.1" value="1.2"><output id="o_lh"></output></label></div>
+<pre id="code">p {
+  line-height: 1.6;
+}</pre>
+<p>1.5 to 1.6 is right for body text. Headlines need less, about 1.1 to 1.2. Write it without a unit, so it scales with the font size.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "lh", "from": 1.2, "to": 1.6, "unit": ""}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live p");
+  const read = () => "line-height".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

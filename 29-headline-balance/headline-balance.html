@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your headline has one lonely word. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 380px; display: grid; place-items: center; }
+.cw { width: 330px; zoom: 1.4; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.post { width: 330px; padding: 20px 24px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); text-align: center; }
+.tag { display: block; width: fit-content; margin: 0 auto; padding: 0 10px; border-radius: 999px; background: #a6ef6f; color: #1f4d12; font-size: 12px; line-height: 22px; font-weight: 700; }
+.post h3 { margin-top: 12px; font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.03em; }
+.by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; font-size: 13px; line-height: 18px; font-weight: 550; color: #6b6f66; }
+.av { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #1f4d12; color: #fff; font-size: 10px; line-height: 26px; font-weight: 750; font-style: normal; }
+.fx .post h3 { text-wrap: balance; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your headline has one lonely word.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="post"><span class="tag">CSS</span><h3>Five CSS fixes every landing page needs today</h3><div class="by"><i class="av">MT</i><span>Mia Torres · 4 min read</span></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">h1, h2, h3 {
+  text-wrap: balance;
+}</pre>
+<p>Works in Chrome and Edge 114+, Firefox 121+ and Safari 17.5+; older browsers ignore the line and wrap as before. Chrome balances at most 6 lines (Firefox 10), so use it on headlines, not on paragraphs.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live h3");
+  const read = () => "text-wrap".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>
