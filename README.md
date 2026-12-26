@@ -5,7 +5,7 @@ that [HyperFrames](https://hyperframes.heygen.com) renders frame by frame into a
 the motion is a paused [GSAP](https://gsap.com) timeline, the look is plain CSS, and the sound is a mixed track of
 real recorded sounds.
 
-**Latest, "Your play button is off-centre. 1 line of CSS fixes it.":** open [`25-play-button/play.html`](25-play-button/play.html) (download the folder and open it in any browser; notes in the [folder README](25-play-button)).
+**Latest, "Your card shadow is too dark. 1 line of CSS fixes it.":** open [`26-card-shadow/shadow.html`](26-card-shadow/shadow.html) (download the folder and open it in any browser; notes in the [folder README](26-card-shadow)).
 
 | Folder | Reel | Length |
 |---|---|---|
@@ -26,6 +26,7 @@ real recorded sounds.
 | [`23-glass-components/`](23-glass-components) | "8 liquid glass components": button, switch, slider, tabs, card, search bar, toast and dock, each plain HTML + CSS with an SVG lens; click them in `components.html` (Chrome or Edge) | 33.2 s |
 | [`24-nested-corners/`](24-nested-corners) | "Your corners are wrong. 1 line of CSS fixes them.": inner radius = outer radius - padding, `border-radius: calc(var(--r) - var(--p))`; sliders for radius and padding in `corners.html` | 35.3 s |
 | [`25-play-button/`](25-play-button) | "Your play button is off-centre. 1 line of CSS fixes it.": a triangle balances 1/3 of the way in, so `translate: calc(100% / 6)` centres it; size slider and live corner distances in `play.html` | 38.9 s |
+| [`26-card-shadow/`](26-card-shadow) | "Your card shadow is too dark. 1 line of CSS fixes it.": 25% black with a 4px blur leaves a hard, dark edge; `box-shadow: 0 8px 24px rgb(0 0 0 / 8%)` lifts the card; before / after buttons, sliders for the black, the blur and the offset, and a dark-page switch in `shadow.html` | 22.0 s |
 
 ## Render one
 

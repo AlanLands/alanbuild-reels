@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card shadow: 8% black, not 25%</title>
+<style>
+/* ---------- the part to copy ---------- */
+.card   { box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }    /* 8px down, 24px blur, 8% black */
+.button { box-shadow: 0 2px 6px rgb(0 0 0 / 8%); }     /* a small thing: a small shadow, the same 8% */
+.popup  { box-shadow: 0 16px 48px rgb(0 0 0 / 8%); }   /* a big thing: a big shadow, the same 8% */
+.dark .card { background: #2b2b31; }                   /* dark page: the shadow does not show, so the card is lighter than the page */
+
+/* ---------- demo styling ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; color: #14140f;
+  background: radial-gradient(circle, rgba(31,77,18,0.22) 1.2px, transparent 1.6px) 0 0 / 24px 24px, #faf7f2; }
+main { width: min(92vw, 400px); padding: 32px 0; display: grid; gap: 14px; }
+h1 { margin: 0; font: 700 34px/1.1 Georgia, serif; letter-spacing: -0.02em; }
+h1 + p { margin: -6px 0 2px; font-size: 17px; }
+.page { padding: 44px 0 52px; border-radius: 24px; background: #f3f2ee; display: grid; place-items: center; }
+.page.dark { background: #111113; }
+/* the live card: the same line, with the three numbers on sliders */
+#card { width: 230px; padding: 10px; border-radius: 20px; background: #fff; box-shadow: 0 var(--y) var(--blur) rgb(0 0 0 / var(--black)); }
+.page.dark #card { background: #111113; color: #fff; }
+.page.dark.lift #card { background: #2b2b31; }
+.ph { height: 150px; border-radius: 10px; background: linear-gradient(140deg, #dff7cf, #ffe3d6); display: grid; place-items: center; }
+.ph svg { width: 86px; height: 86px; }
+.tx { display: flex; justify-content: space-between; padding: 12px 6px 6px; font-size: 19px; font-weight: 700; }
+.tx span { color: #2f7a16; } .page.dark .tx span { color: #a6ef6f; }
+.row { display: flex; gap: 10px; }
+button { flex: 1; padding: 10px; border-radius: 999px; border: 2px solid #14140f; background: #fff; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+button[aria-pressed=true] { background: #14140f; color: #fff; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; font-weight: 600; }
+label input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #2f7a16; }
+label.chk { grid-template-columns: auto 1fr; cursor: pointer; } label.chk input { width: 20px; height: 20px; accent-color: #2f7a16; }
+#line { display: block; margin: 0; padding: 12px 14px; border-radius: 14px; background: #10120e; color: #a6ef6f; font: 600 14px ui-monospace, Menlo, monospace; white-space: nowrap; overflow-x: auto; }
+h2 { margin: 10px 0 0; font-size: 17px; }
+.more { padding: 30px 12px 36px; border-radius: 24px; background: #f3f2ee; display: flex; align-items: center; justify-content: space-around; font-weight: 700; font-size: 14px; }
+.more > * { background: #fff; }
+.more .button { padding: 9px 16px; border-radius: 999px; }
+.more .card { padding: 6px; border-radius: 12px; display: grid; } .more .card span { padding: 5px 10px; }
+.more .popup { padding: 12px 14px; border-radius: 14px; text-align: center; } .more .popup span { display: block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #14140f; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Card shadow</h1>
+  <p>Less black, more blur.</p>
+  <div class="page" id="page">
+    <div id="card">
+      <div class="ph"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#17360f" d="M13 22h32v20a11 11 0 0 1-11 11H24a11 11 0 0 1-11-11z"/><path fill="none" stroke="#17360f" stroke-width="5" d="M45 27h3a7.5 7.5 0 0 1 0 15h-3"/><path fill="none" stroke="#2f7a16" stroke-width="3" stroke-linecap="round" opacity=".55" d="M23 7c-3 3 3 5 0 9M34 7c-3 3 3 5 0 9"/></svg></div>
+      <div class="tx"><b>Coffee mug</b><span>$18</span></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" id="before" aria-pressed="true">Before: 25%, 4px</button>
+    <button type="button" id="after" aria-pressed="false">After: 8%, 24px</button>
+  </div>
+  <label>Black <output id="bo"></output><input id="black" type="range" min="0" max="50" value="25"></label>
+  <label>Blur <output id="lo"></output><input id="blur" type="range" min="0" max="64" value="4"></label>
+  <label>Down <output id="yo"></output><input id="y" type="range" min="0" max="32" value="8"></label>
+  <code id="line" aria-live="polite"></code>
+  <label class="chk"><input id="dark" type="checkbox"> <span>Dark page (the catch)</span></label>
+  <label class="chk"><input id="lift" type="checkbox"> <span>Make the card lighter than the page</span></label>
+  <h2>The same 8% on other sizes</h2>
+  <div class="more">
+    <div class="button">Buy now</div>
+    <div class="card"><span>Edit</span><span>Share</span><span>Delete</span></div>
+    <div class="popup">Delete file?<span>Delete</span></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), card = $("card"), page = $("page");
+function update() {
+  const black = +$("black").value, blur = +$("blur").value, y = +$("y").value;
+  card.style.setProperty("--black", black + "%"); card.style.setProperty("--blur", blur + "px"); card.style.setProperty("--y", y + "px");
+  $("bo").value = black + "%"; $("lo").value = blur + "px"; $("yo").value = y + "px";
+  $("line").textContent = `box-shadow: 0 ${y}px ${blur}px rgb(0 0 0 / ${black}%);`;
+  $("before").setAttribute("aria-pressed", black === 25 && blur === 4 && y === 8);
+  $("after").setAttribute("aria-pressed", black === 8 && blur === 24 && y === 8);
+  page.classList.toggle("dark", $("dark").checked); page.classList.toggle("lift", $("lift").checked);
+}
+function preset(black, blur) { $("black").value = black; $("blur").value = blur; $("y").value = 8; update(); }
+$("before").onclick = () => preset(25, 4);
+$("after").onclick = () => preset(8, 24);
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", update));
+update();
+</script>
+</body>
+</html>
