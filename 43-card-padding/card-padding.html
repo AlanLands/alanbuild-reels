@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your card has no room to breathe. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 458px; display: grid; place-items: center; }
+.cw { width: 330px; zoom: 1.4; --acc: #1d4ed8; --acc-ink: #fff; --acc2: #8ab8ff; --acc2-ink: #081226; --pg: #f1f3f6; --pg: #f4f4ef; --pad: 8; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.hold { width: 330px; height: 270px; display: flex; align-items: center; }
+.card { width: 330px; padding: calc(var(--pad) * 1px); border: 1.5px solid #cfd5c8; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 10%); }
+.nm { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; }
+.tg { padding: 0 9px; border-radius: 999px; background: var(--tb, #a6ef6f); color: var(--tc, #1f4d12); font-size: 11px; line-height: 20px; font-weight: 700; letter-spacing: 0; }
+.pr { margin-top: 2px; font-size: 40px; line-height: 44px; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; }
+.pr span { margin-left: 4px; font-size: 14px; line-height: 20px; font-weight: 550; letter-spacing: 0; color: #6b6f66; }
+.ft { margin-top: 10px; padding-top: 12px; border-top: 1px solid #e3e6dd; display: grid; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 550; color: #2c2f28; }
+.ft div { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ck { position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--tb, #a6ef6f); }
+.ck::after { content: ""; position: absolute; left: 6px; top: 3px; width: 4px; height: 7px; border: solid var(--tc, #1f4d12); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.go { margin-top: 14px; border-radius: 12px; background: var(--ac, #1f4d12); color: #fff; font-size: 15px; line-height: 42px; font-weight: 700; text-align: center; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your card has no room to breathe.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="hold"><div class="card"><div class="nm">Pro<span class="tg">Popular</span></div><div class="pr">$19<span>/month</span></div><div class="ft"><div><i class="ck"></i>10 projects</div><div><i class="ck"></i>Custom domain</div><div><i class="ck"></i>Priority support</div></div><div class="go">Choose Pro</div></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Padding <input type="range" id="s_pad" min="8" max="36" step="2" value="8"><output id="o_pad"></output></label></div>
+<pre id="code">.card {
+  padding: 24px;
+}</pre>
+<p>24px suits a card about this size. A small chip or a dense table needs less, a wide hero card can take 32px or more. More padding makes the card taller: here by 32px.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "pad", "from": 8, "to": 24, "unit": "px"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .card");
+  const read = () => "padding-top".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

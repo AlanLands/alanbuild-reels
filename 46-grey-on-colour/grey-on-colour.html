@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gray text on color looks dead. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 401px; display: grid; place-items: center; }
+.cw { width: 300px; zoom: 1.4; --acc: #1f4d12; --acc-ink: #fff; --acc2: #a6ef6f; --acc2-ink: #10120e; --pg: #f4f4ef; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.plan { width: 300px; padding: 20px 22px; border-radius: 22px; background: #1f6b43; color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 10%); }
+.top { display: flex; align-items: center; gap: 10px; }
+.top b { font-size: 22px; line-height: 28px; font-weight: 750; letter-spacing: -0.02em; }
+.pill { padding: 0 10px; border-radius: 999px; background: #fff; color: #1f6b43; font-size: 13px; line-height: 24px; font-weight: 700; }
+.pr { margin-top: 10px; font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.pr span { font-size: 20px; font-weight: 650; letter-spacing: 0; }
+.ds { margin-top: 2px; font-size: 19px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+.ft { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 22%); }
+.ft div { display: flex; align-items: center; gap: 10px; font-size: 19px; line-height: 26px; font-weight: 600; white-space: nowrap; }
+.tk { flex: none; width: 11px; height: 6px; margin-top: -4px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
+.plan .mu { color: #8a8a8a; }
+.fx .plan .mu { color: rgb(255 255 255 / 70%); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Gray text on color looks dead.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="plan" style="background:#1f6b43"><div class="top"><b>Pro</b><span class="pill" style="color:#1f6b43">Popular</span></div><div class="ds mu">For small teams.</div><div class="pr">$24<span class="mu"> /month</span></div><div class="ft"><div class="mu"><i class="tk"></i>10 projects</div><div class="mu"><i class="tk"></i>Email support</div></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">.plan .mu {
+  color: rgb(255 255 255 / 70%);
+}</pre>
+<p>On this green, #8a8a8a has a contrast of about 1.9:1; white at 70% has about 4.1:1. On light or very pale colors use a dark text with opacity instead, and check the contrast for small text.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .ds");
+  const read = () => "color".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

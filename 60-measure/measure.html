@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your lines are too long. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 469px; display: grid; place-items: center; }
+.cw { width: 580px; zoom: 1.4; --acc: #4a26a8; --acc-ink: #fff; --acc2: #cdb8ff; --acc2-ink: #160f2a; --pg: #f5f2fb; --pg: #f4f4ef; --m: 95; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.art { width: 580px; padding: 22px 16px 24px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.mt { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; line-height: 22px; font-weight: 550; color: #6b6f66; }
+.tg { padding: 0 10px; border-radius: 999px; background: var(--acc2); color: var(--acc); font-size: 12px; line-height: 22px; font-weight: 700; }
+.art h3 { margin-top: 8px; text-align: center; font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.025em; color: #15171a; white-space: nowrap; }
+.by { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 600; color: #3d4148; }
+.avt { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 9px; line-height: 22px; font-weight: 750; font-style: normal; text-align: center; }
+.art p { max-width: calc(var(--m) * 1ch); margin: 14px auto 0; font-size: 9px; line-height: 15px; font-weight: 450; color: #3d4148; }
+.art p + p { margin-top: 8px; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your lines are too long.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="art"><div class="mt"><span class="tg">Design</span><span>5 min read</span></div><h3>Why short lines win</h3><div class="by"><i class="avt">MT</i><span>Mia Torres</span></div><p>When a line of text runs across the whole page, your eyes have to travel a long way back to find the start of the next one. Many readers land on the wrong line and read it twice, or skip one. Keep body text narrow and the jump back is short, so people read faster, make fewer mistakes and stay on the page until the last paragraph.</p><p>You do not need a new layout for this. Give the paragraph a maximum width in ch units, and let the headline, the byline and the rest of the card stay exactly as they are now.</p></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Width <input type="range" id="s_m" min="60" max="142.5" step="5" value="95"><output id="o_m"></output></label></div>
+<pre id="code">p {
+  max-width: 60ch;
+}</pre>
+<p>1ch is the width of the 0 character, and most letters are narrower, so 60ch holds about 80 letters of this text. Values around 60ch to 70ch are a common choice for body text; headlines and short labels do not need it.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "m", "from": 95, "to": 60, "unit": "ch"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live p");
+  const read = () => "max-width".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

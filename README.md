@@ -32,6 +32,36 @@ real recorded sounds.
 | [`29-headline-balance/`](29-headline-balance) | "Your headline has one lonely word. 1 line of CSS fixes it.": `h1, h2, h3 { text-wrap: balance; }`; before / after demo in `headline-balance.html` | 23.6 s |
 | [`30-pill-egg/`](30-pill-egg) | "Your pill button is an egg. 1 line of CSS fixes it.": `.btn { border-radius: 999px; }`; before / after demo in `pill-egg.html` | 23.7 s |
 | [`31-line-height/`](31-line-height) | "Your text is hard to read. 1 line of CSS fixes it.": `p { line-height: 1.6; }`; before / after demo in `line-height.html` | 22.5 s |
+| [`32-border-loud/`](32-border-loud) | "Your borders are too loud. 1 line of CSS fixes it.": `.setting { border: 1px solid rgb(0 0 0 / 10%); }`; before / after demo in `border-loud.html` | 22.4 s |
+| [`33-tabular-nums/`](33-tabular-nums) | "Your prices don't line up. 1 line of CSS fixes it.": `.price { font-variant-numeric: tabular-nums; }`; before / after demo in `tabular-nums.html` | 21.7 s |
+| [`34-image-gap/`](34-image-gap) | "There is a gap under your image. 1 line of CSS fixes it.": `img { display: block; }`; before / after demo in `image-gap.html` | 21.2 s |
+| [`35-focus-ring/`](35-focus-ring) | "Your focus ring is stuck to the button. 1 line of CSS fixes it.": `button:focus-visible { outline-offset: 3px; }`; before / after demo in `focus-ring.html` | 21.4 s |
+| [`36-photo-squish/`](36-photo-squish) | "Your photo is squished. 1 line of CSS fixes it.": `.profile img { object-fit: cover; }`; before / after demo in `photo-squish.html` | 23.5 s |
+| [`37-tags-gap/`](37-tags-gap) | "Your tags are touching. 1 line of CSS fixes it.": `.tags { gap: 8px; }`; before / after demo in `tags-gap.html` | 22.2 s |
+| [`38-text-black/`](38-text-black) | "Your text is too black. 1 line of CSS fixes it.": `.note { color: hsl(0 0% 15%); }`; before / after demo in `text-black.html` | 22.5 s |
+| [`39-icon-squish/`](39-icon-squish) | "Your avatar gets squished. 1 line of CSS fixes it.": `.avatar { flex-shrink: 0; }`; before / after demo in `icon-squish.html` | 23.3 s |
+| [`40-box-sizing/`](40-box-sizing) | "Your input sticks out of its card. 1 line of CSS fixes it.": `input { box-sizing: border-box; }`; before / after demo in `box-sizing.html` | 23.7 s |
+| [`41-headline-tight/`](41-headline-tight) | "Your big headline looks loose. 1 line of CSS fixes it.": `h1, h2 { letter-spacing: -0.03em; }`; before / after demo in `headline-tight.html` | 23.3 s |
+| [`42-table-borders/`](42-table-borders) | "Your table has double borders. 1 line of CSS fixes it.": `table { border-collapse: collapse; }`; before / after demo in `table-borders.html` | 23.0 s |
+| [`43-card-padding/`](43-card-padding) | "Your card has no room to breathe. 1 line of CSS fixes it.": `.card { padding: 24px; }`; before / after demo in `card-padding.html` | 23.1 s |
+| [`44-underline-offset/`](44-underline-offset) | "Your underline cuts the letters. 1 line of CSS fixes it.": `a { text-underline-offset: 4px; }`; before / after demo in `underline-offset.html` | 23.6 s |
+| [`45-photo-corner/`](45-photo-corner) | "Your photo pokes out of the corner. 1 line of CSS fixes it.": `.pcard { overflow: hidden; }`; before / after demo in `photo-corner.html` | 24.0 s |
+| [`46-grey-on-colour/`](46-grey-on-colour) | "Gray text on color looks dead. 1 line of CSS fixes it.": `.plan .mu { color: rgb(255 255 255 / 70%); }`; before / after demo in `grey-on-colour.html` | 23.2 s |
+| [`47-input-height/`](47-input-height) | "Your inputs are too small to tap. 1 line of CSS fixes it.": `input, button { min-height: 44px; }`; before / after demo in `input-height.html` | 22.7 s |
+| [`48-gradient-grey/`](48-gradient-grey) | "Your gradient has a grey middle. 1 line of CSS fixes it.": `.hero { background: linear-gradient( 90deg in oklch, #2f6bff, #ffd60a); }`; before / after demo in `gradient-grey.html` | 22.9 s |
+| [`49-labels-float/`](49-labels-float) | "Your labels float between fields. 1 line of CSS fixes it.": `label { margin-bottom: 4px; }`; before / after demo in `labels-float.html` | 23.5 s |
+| [`50-caps-tracking/`](50-caps-tracking) | "Your small caps are cramped. 1 line of CSS fixes it.": `.label { letter-spacing: 0.08em; }`; before / after demo in `caps-tracking.html` | 23.8 s |
+| [`51-text-on-photo/`](51-text-on-photo) | "Your text on a photo is unreadable. 1 line of CSS fixes it.": `.shade { background: linear-gradient( transparent, rgb(0 0 0 / 65%)); }`; before / after demo in `text-on-photo.html` | 22.4 s |
+| [`52-button-wrap/`](52-button-wrap) | "Your button text breaks in two. 1 line of CSS fixes it.": `.btn { white-space: nowrap; }`; before / after demo in `button-wrap.html` | 22.5 s |
+| [`53-card-on-white/`](53-card-on-white) | "Your white cards vanish on the page. 1 line of CSS fixes it.": `body { background: hsl(60 9% 96%); }`; before / after demo in `card-on-white.html` | 22.5 s |
+| [`54-price-baseline/`](54-price-baseline) | "Your price and label don't sit together. 1 line of CSS fixes it.": `.price { align-items: baseline; }`; before / after demo in `price-baseline.html` | 22.4 s |
+| [`55-grid-gap/`](55-grid-gap) | "Your grid is suffocating. 1 line of CSS fixes it.": `.grid { gap: 16px; }`; before / after demo in `grid-gap.html` | 23.1 s |
+| [`56-dark-button-flat/`](56-dark-button-flat) | "Your dark button looks flat. 1 line of CSS fixes it.": `.btn { box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%); }`; before / after demo in `dark-button-flat.html` | 23.1 s |
+| [`57-paragraph-pretty/`](57-paragraph-pretty) | "Your paragraph ends with one word. 1 line of CSS fixes it.": `p { text-wrap: pretty; }`; before / after demo in `paragraph-pretty.html` | 22.1 s |
+| [`58-checkbox-colour/`](58-checkbox-colour) | "Your checkbox is the wrong colour. 1 line of CSS fixes it.": `input { accent-color: #1f4d12; }`; before / after demo in `checkbox-colour.html` | 22.3 s |
+| [`59-avatar-ring/`](59-avatar-ring) | "Your avatars blend together. 1 line of CSS fixes it.": `.avatar { box-shadow: 0 0 0 3px #fff; }`; before / after demo in `avatar-ring.html` | 24.5 s |
+| [`60-measure/`](60-measure) | "Your lines are too long. 1 line of CSS fixes it.": `p { max-width: 60ch; }`; before / after demo in `measure.html` | 23.4 s |
+| [`61-dark-too-black/`](61-dark-too-black) | "Your dark mode is too black. 1 line of CSS fixes it.": `.app { background: hsl(0 0% 8%); }`; before / after demo in `dark-too-black.html` | 22.7 s |
 
 ## Render one
 

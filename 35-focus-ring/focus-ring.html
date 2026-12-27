@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your focus ring is stuck to the button. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 357px; display: grid; place-items: center; }
+.cw { width: 260px; zoom: 1.4; --acc: #0e7490; --acc-ink: #fff; --acc2: #67e8f9; --acc2-ink: #04141a; --pg: #f1f3f6; --pg: #f4f4ef; --off: 0; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.fr { width: 260px; padding: 24px 20px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); text-align: center; }
+.mk { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto; border-radius: 14px; background: var(--tn, #a6ef6f); color: var(--bc, #1f4d12); }
+.gl { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fr h3 { margin-top: 14px; font-size: 22px; line-height: 26px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.btn { display: block; width: 170px; height: 48px; margin: 18px auto 0; padding: 0; border: 0; border-radius: 14px; background: var(--bc, #1f4d12); color: #fff;
+  font-family: inherit; font-size: 16px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+/* the focus ring: a keyboard user sees it on :focus-visible; .foc shows the same state in the video */
+.btn:focus-visible, .btn.foc { outline: 2px solid var(--bc, #1f4d12); outline-offset: calc(var(--off) * 1px); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your focus ring is stuck to the button.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="fr"><i class="mk"><svg class="gl" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3>Save your work?</h3><button type="button" class="btn foc">Save changes</button></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Offset <input type="range" id="s_off" min="0" max="4.5" step="1" value="0"><output id="o_off"></output></label></div>
+<pre id="code">button:focus-visible {
+  outline-offset: 3px;
+}</pre>
+<p>3px is a good start: 2px to 4px all work. The gap shows what is behind the button, so the ring still needs contrast with that background, and a parent with overflow: hidden can cut the ring off. outline-offset works in every current browser; before Safari 16.4 the ring has square corners.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "off", "from": 0, "to": 3, "unit": "px"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .btn");
+  const read = () => "outline-offset".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

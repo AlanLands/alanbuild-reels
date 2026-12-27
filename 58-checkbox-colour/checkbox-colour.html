@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your checkbox is the wrong colour. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 416px; display: grid; place-items: center; }
+.cw { width: 260px; zoom: 1.4; --acc: #0b5a53; --acc-ink: #fff; --acc2: #8ee6d6; --acc2-ink: #071a18; --pg: #eff7f5; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.todo { width: 260px; padding: 14px 16px 16px; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.hd { margin-bottom: 8px; }
+.hd b { display: block; font-size: 19px; line-height: 26px; font-weight: 800; letter-spacing: -0.02em; color: #14210f; white-space: nowrap; }
+.pill { display: inline-block; margin-top: 4px; padding: 0 10px; border-radius: 999px; background: #dff5cf; color: #1f4d12; font-size: 12px; line-height: 22px; font-weight: 700; white-space: nowrap; }
+.row { display: flex; align-items: center; gap: 12px; height: 44px; border-top: 1px solid #eef0ea; }
+.row input { flex: none; width: 26px; height: 26px; margin: 0; }
+.row span { font-size: 15px; line-height: 22px; font-weight: 600; color: #8a8f84; text-decoration: line-through; white-space: nowrap; }
+.bar { height: 8px; margin-top: 10px; border-radius: 999px; background: #1f4d12; }
+.fx .todo input { accent-color: #1f4d12; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your checkbox is the wrong colour.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="todo"><div class="hd"><b>Launch week</b><span class="pill">Mon · 3 of 3 done</span></div><label class="row"><input type="checkbox" checked><span>Write the copy</span></label><label class="row"><input type="checkbox" checked><span>Make the logo</span></label><label class="row"><input type="checkbox" checked><span>Test the form</span></label><div class="bar"></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">input {
+  accent-color: #1f4d12;
+}</pre>
+<p>Works in Chrome and Edge 93+, Firefox 92+ and Safari 15.4+, on checkboxes, radio buttons, range sliders and progress bars. The browser picks a white or black tick to keep contrast, so very light colours get a dark tick.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live input");
+  const read = () => "accent-color".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

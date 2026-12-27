@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your prices don&#x27;t line up. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 447px; display: grid; place-items: center; }
+.cw { width: 330px; zoom: 1.4; --acc: #15803d; --acc-ink: #fff; --acc2: #86efac; --acc2-ink: #06130a; --pg: #f1f3f6; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.os { width: 330px; padding: 18px 22px 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.oh { margin-bottom: 6px; font-size: 13px; line-height: 20px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: #1f4d12; }
+.rw { display: flex; align-items: center; justify-content: space-between; height: 46px; }
+.rw span { font-size: 16px; line-height: 22px; font-weight: 550; color: #6b6f66; white-space: nowrap; }
+.price { font-size: 30px; line-height: 46px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.tl { margin-top: 8px; padding-top: 8px; height: 56px; border-top: 2px solid #e6e9e0; }
+.tl span { color: #14140f; font-weight: 750; }
+.tl .price { color: #1f4d12; }
+.fx .price { font-variant-numeric: tabular-nums; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your prices don&#x27;t line up.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="os"><div class="oh">Your order</div><div class="rw"><span>Oak chair</span><b class="price">$111.11</b></div><div class="rw"><span>Desk lamp</span><b class="price">$208.00</b></div><div class="rw"><span>Stone vase</span><b class="price">$101.11</b></div><div class="rw tl"><span>Total</span><b class="price">$420.22</b></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">.price {
+  font-variant-numeric: tabular-nums;
+}</pre>
+<p>Use it on prices, tables, timers and counters, not in running text; it works in every current browser (Baseline since January 2020). It only changes fonts that have narrow digits by default and also tabular ones, like the Apple system font this demo uses on a Mac or iPhone: Arial, Helvetica and Verdana digits are already equal width and Georgia has no tabular digits, so nothing changes there.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .price");
+  const read = () => "font-variant-numeric".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

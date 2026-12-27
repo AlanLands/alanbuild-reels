@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your avatar gets squished. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 399px; display: grid; place-items: center; }
+.cw { width: 250px; zoom: 1.4; --acc: #3f6212; --acc-ink: #fff; --acc2: #a6ef6f; --acc2-ink: #10120e; --pg: #f1f3f6; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.inbox { width: 250px; padding: 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); display: flex; flex-direction: column; gap: 14px; }
+.chatrow { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; background: #1f4d12; color: #fff; font-size: 18px; line-height: 56px; font-weight: 750; letter-spacing: -0.01em; text-align: center; }
+.said { min-width: 0; }
+.said b { display: block; font-size: 16px; line-height: 22px; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; }
+.said span { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: #6b6f66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx .avatar { flex-shrink: 0; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your avatar gets squished.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="inbox"><div class="chatrow"><div class="avatar">MT</div><div class="said"><b>Mia Torres</b><span>Can you send me the new landing page before the call tomorrow morning?</span></div></div><div class="chatrow"><div class="avatar" style="background:#a6ef6f;color:#1f4d12">LB</div><div class="said"><b>Leo Brandt</b><span>I fixed the header and the buttons last night, take a look when you can.</span></div></div><div class="chatrow"><div class="avatar" style="background:#c2410c">NK</div><div class="said"><b>Nora Kim</b><span>The client wants the logo bigger again. Do you have time to talk at 3?</span></div></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">.avatar {
+  flex-shrink: 0;
+}</pre>
+<p>Use flex-shrink: 0 on anything with a fixed size in a flex row (avatars, icons, checkboxes), not on the text, which is the part that should shrink. Without it the avatar shrinks to the width of its initials, so the exact width depends on the font: 28px in the reel, about 27px with the Mac system font. Works in every current browser.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .avatar");
+  const read = () => "flex-shrink".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

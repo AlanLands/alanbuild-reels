@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your input sticks out of its card. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 430px; display: grid; place-items: center; }
+.cw { width: 296px; zoom: 1.4; --acc: #0b5a53; --acc-ink: #fff; --acc2: #8ee6d6; --acc2-ink: #071a18; --pg: #eff7f5; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.login { width: 296px; padding: 0 28px; --ac: #1f4d12; --tint: #f3f9ee; }   /* 28px of air at each side: room for the input that sticks out */
+.pane { padding: 14px 16px 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.top { display: flex; align-items: center; gap: 10px; }
+.top b { font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.mark { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ac); }
+.mark::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 3px solid #fff; }
+.login input { display: block; width: 100%; margin-top: 10px; padding: 12px 20px; border: 2px solid var(--ac); border-radius: 12px; background: var(--tint); color: #14140f; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 550; outline: 0; }
+.keep { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; line-height: 20px; font-weight: 550; color: #3f433a; white-space: nowrap; }
+.tick { position: relative; flex: none; width: 18px; height: 18px; border-radius: 5px; background: var(--ac); }
+.tick::after { content: ""; position: absolute; left: 6px; top: 2.5px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.send { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 12px; background: var(--ac); color: #fff; font-family: inherit; font-size: 16px; line-height: 48px; font-weight: 750; text-align: center; }
+.foot { margin-top: 16px; font-size: 13px; line-height: 18px; font-weight: 550; color: #6b6f66; text-align: center; white-space: nowrap; }
+.foot u { color: var(--ac); font-weight: 700; text-decoration: none; }
+/* before: content-box is the browser default for a text input (written out because this page has a border-box reset). width: 100% + padding + border. */
+.b4 input { box-sizing: content-box; }
+/* after: the one line. width: 100% now includes the padding and the border. */
+.fx input { box-sizing: border-box; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your input sticks out of its card.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="login"><div class="pane"><div class="top"><i class="mark"></i><b>Log in</b></div><input type="text" value="mia@example.com" aria-label="Log in"><div class="keep"><i class="tick"></i>Keep me logged in</div><button type="button" class="send">Log in</button><div class="foot">No account? <u>Sign up</u></div></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">input {
+  box-sizing: border-box;
+}</pre>
+<p>Works in every browser. Most projects set it once for everything: *, *::before, *::after { box-sizing: border-box; }. If a fixed width was sized with content-box on purpose, it gets smaller by its padding and border, so check those after you add the line.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live input");
+  const read = () => "box-sizing".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>
