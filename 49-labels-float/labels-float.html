@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your labels float between fields. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 444px; display: grid; place-items: center; }
+.cw { width: 340px; zoom: 1.4; --acc: #1d4ed8; --acc-ink: #fff; --acc2: #8ab8ff; --acc2-ink: #081226; --pg: #f1f3f6; --pg: #f4f4ef; --lm: 14; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.hold { width: 340px; height: 260px; display: flex; align-items: center; }
+.form { width: 340px; padding: 18px 20px; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 10%); }
+.fld + .fld { margin-top: 16px; }
+.lb { display: block; margin-bottom: calc(var(--lm) * 1px); font-size: 13px; line-height: 16px; font-weight: 650; color: #2c2f36; white-space: nowrap; }
+.in { height: 34px; padding: 0 12px; border: 1.5px solid #d4d8df; border-radius: 9px; background: #f8f9fb; font-size: 14px; line-height: 31px; font-weight: 500; color: #15171a; white-space: nowrap; overflow: hidden; }
+.in.ph { color: #8a909b; }
+.in.on { border-color: var(--ac, var(--acc)); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac, var(--acc)) 18%, transparent); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your labels float between fields.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="hold"><div class="form"><div class="fld"><label class="lb">Full name</label><div class="in on">Mia Torres</div></div><div class="fld"><label class="lb">Email</label><div class="in">mia@mail.test</div></div><div class="fld"><label class="lb">Password</label><div class="in ph">At least 8 characters</div></div></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Margin <input type="range" id="s_lm" min="4" max="21" step="2" value="14"><output id="o_lm"></output></label></div>
+<pre id="code">label {
+  margin-bottom: 4px;
+}</pre>
+<p>Keep the space under a label much smaller than the space between fields: about 4px under the label, 16px or more between fields. If both are about the same, the label looks like it could belong to either input.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "lm", "from": 14, "to": 4, "unit": "px"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .lb");
+  const read = () => "margin-bottom".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((true) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

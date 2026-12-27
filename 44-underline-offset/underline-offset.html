@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your underline cuts the letters. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 293px; display: grid; place-items: center; }
+.cw { width: 340px; zoom: 1.4; --acc: #1c1c1a; --acc-ink: #fff; --acc2: #ffd84d; --acc2-ink: #1c1c1a; --pg: #f4f3ef; --pg: #f4f4ef; --uo: 0; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.lk { width: 340px; padding: 20px 26px 24px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.tg { display: block; width: fit-content; padding: 0 10px; border-radius: 999px; background: var(--acc2); color: var(--acc); font-size: 12px; line-height: 22px; font-weight: 700; }
+.lk p { margin-top: 10px; font-size: 28px; line-height: 38px; font-weight: 650; letter-spacing: -0.02em; color: #22251f; }
+.lk a { color: var(--acc); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: calc(var(--uo) * 1px); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your underline cuts the letters.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="lk"><span class="tg">Docs</span><p>Read the <a style="color:#2f55d4">typography guide</a> before you ship.</p></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Offset <input type="range" id="s_uo" min="0" max="6" step="1" value="0"><output id="o_uo"></output></label></div>
+<pre id="code">a {
+  text-underline-offset: 4px;
+}</pre>
+<p>The thicker the underline, the more offset it needs: about 4px for a 3px line at this size; you can also use em (0.15em) so it scales with the font. Works in Chrome and Edge 87+, Firefox 70+ and Safari 12.1+.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "uo", "from": 0, "to": 4, "unit": "px"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live a");
+  const read = () => "text-underline-offset".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

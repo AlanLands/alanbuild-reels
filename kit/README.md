@@ -7,6 +7,9 @@ config file, `reel.py` in its folder, and `kit.py` turns it into:
 - `index.html`: the reel itself (a HyperFrames composition with one paused GSAP timeline), and
 - `<slug>.html`: the demo page in the reel's folder (Before / After buttons, a slider for each number, the line of CSS).
 
+From reel 32 on, `styles.py` picks one of 4 looks for each reel (studio, dark, pair, blueprint) and one of 6 colour sets,
+so two reels in a row never look the same. The camera also cuts more: a second close-up, a second angle on the wall.
+
 `reel.css` is the stylesheet of the reel's frame (titles, labels, chips, caption pill, code card).
 
 ## What a `reel.py` holds

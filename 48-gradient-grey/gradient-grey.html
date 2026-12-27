@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your gradient has a grey middle. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 410px; display: grid; place-items: center; }
+.cw { width: 340px; zoom: 1.4; --acc: #7a3412; --acc-ink: #fff; --acc2: #ffc9a3; --acc2-ink: #2a1206; --pg: #fbf4ee; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.ban { width: 340px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); overflow: hidden; }
+.hero { --c1: #2f6bff; --c2: #ffd60a; position: relative; height: 164px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.fx .hero { background: linear-gradient(90deg in oklch, var(--c1), var(--c2)); }
+.nw { position: absolute; left: 14px; top: 14px; padding: 0 10px; border-radius: 999px; background: #fff; color: #111; font-size: 12px; line-height: 22px; font-weight: 750; letter-spacing: 0.04em; }
+.ftr { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 18px; }
+.ftr b { display: block; font-size: 18px; line-height: 23px; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; }
+.ftr span { display: block; font-size: 13px; line-height: 18px; font-weight: 550; color: #6b6f66; white-space: nowrap; }
+.btn { flex: none; padding: 0 16px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 14px; line-height: 36px; font-weight: 700; font-style: normal; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your gradient has a grey middle.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="ban"><div class="hero" style="--c1:#2f6bff;--c2:#ffd60a"><span class="nw">NEW</span></div><div class="ftr"><div><b>Spring drop</b><span>New colours, 30% off</span></div><i class="btn">Shop</i></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">.hero {
+  background: linear-gradient(
+    90deg in oklch,
+    #2f6bff, #ffd60a);
+}</pre>
+<p>By default a gradient mixes in sRGB, so near-opposite colours meet in grey. in oklch keeps the colours bright; it works in Chrome and Edge 111+, Safari 16.2+ and Firefox 127+, and older browsers drop the whole line, so put a plain gradient line before it as a fallback.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .hero");
+  const read = () => "background-image".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

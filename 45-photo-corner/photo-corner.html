@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your photo pokes out of the corner. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 434px; display: grid; place-items: center; }
+.cw { width: 300px; zoom: 1.4; --acc: #3f6212; --acc-ink: #fff; --acc2: #a6ef6f; --acc2-ink: #10120e; --pg: #f1f3f6; --pg: #f4f4ef; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.pcard { box-sizing: border-box; width: 300px; border: 1.5px solid rgb(0 0 0 / 18%); border-radius: 24px; background: #fff; box-shadow: 0 10px 28px rgb(0 0 0 / 14%); }
+.pcard img { display: block; width: 297px; height: 180px; object-fit: cover; }
+.pb { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 16px; }
+.pb b { display: block; font-size: 17px; line-height: 22px; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; color: #16181a; }
+.pb span { display: block; font-size: 13px; line-height: 18px; font-weight: 550; color: #6b6f66; white-space: nowrap; }
+.add { flex: none; padding: 0 16px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 13px; line-height: 36px; font-weight: 700; font-style: normal; }
+.fx .pcard { overflow: hidden; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your photo pokes out of the corner.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="pcard"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22800%22%20viewBox%3D%220%200%20800%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd9b8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ff9d9d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fd3b4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22400.0%22%20r%3D%22240.0%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22/%3E%3Crect%20x%3D%2248.0%22%20y%3D%2248.0%22%20width%3D%22128.0%22%20height%3D%22128.0%22%20fill%3D%22%231f4d12%22/%3E%3C/svg%3E" alt="Porcelain set" style="object-position:50% 70%"><div class="pb"><div><b>Porcelain set</b><span>From $120</span></div><i class="add">Add</i></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"></div>
+<pre id="code">.pcard {
+  overflow: hidden;
+}</pre>
+<p>overflow: hidden also clips anything else that sticks out of the card, like a dropdown or a badge on the edge. If you need those, round the photo&#x27;s own top corners instead (border-radius: 24px 24px 0 0). Works in all browsers.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .pcard");
+  const read = () => "overflow".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>

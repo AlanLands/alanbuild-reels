@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your borders are too loud. | AlanBuild</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; background: #f4f4ef; color: #14140f; font: 16px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 32px 16px; }
+main { width: min(100%, 560px); display: grid; gap: 22px; justify-items: center; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+.stage { width: 100%; min-height: 469px; display: grid; place-items: center; }
+.cw { width: 340px; zoom: 1.4; --acc: #173ea6; --acc-ink: #fff; --acc2: #a9c8ff; --acc2-ink: #0c1220; --pg: #f1f4fa; --pg: #f4f4ef; --a: 100; }
+.row { display: flex; gap: 10px; }
+.row button { font: inherit; font-weight: 650; padding: 10px 22px; border-radius: 999px; border: 2px solid #14140f; background: #fff; color: #14140f; cursor: pointer; }
+.row button[aria-pressed="true"] { background: #1f4d12; border-color: #1f4d12; color: #fff; }
+.sl { width: 100%; display: grid; gap: 10px; }
+.sl label { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-weight: 650; }
+.sl input { width: 100%; accent-color: #1f4d12; }
+.sl output { text-align: right; font-variant-numeric: tabular-nums; }
+pre { width: 100%; overflow-x: auto; background: #10120e; color: #e9f5df; border-radius: 16px; padding: 18px 20px; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+p { color: #5b5f56; text-align: center; font-size: 14px; }
+/* ---- the component ---- */
+
+.panel { width: 340px; padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 8%); }
+.panel h4 { margin: 0 2px 12px; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.setting { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgb(0 0 0 / calc(var(--a) * 1%)); }
+.setting + .setting { margin-top: 10px; }
+.ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #e3f6d2; color: #1f4d12; }
+.ic svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tx { flex: 1; min-width: 0; }
+.tx b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.tx span { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: #6b6f66; white-space: nowrap; }
+.tg { flex: none; position: relative; width: 42px; height: 24px; border-radius: 12px; background: #1f4d12; }
+.tg::after { content: ""; position: absolute; top: 3px; left: 21px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.tg.no { background: #d6d9d0; }
+.tg.no::after { left: 3px; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Your borders are too loud.</h1>
+<div class="stage"><div class="cw b4" id="live"><div class="panel"><h4>Settings</h4><div class="setting"><i class="ic"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></i><div class="tx"><b>Notifications</b><span>Email and push</span></div><i class="tg"></i></div><div class="setting"><i class="ic"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></i><div class="tx"><b>Dark mode</b><span>Follows your system</span></div><i class="tg no"></i></div><div class="setting"><i class="ic"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg></i><div class="tx"><b>Two-step login</b><span>Code by text message</span></div><i class="tg"></i></div></div></div></div>
+<div class="row"><button id="bB" aria-pressed="true">Before</button><button id="bA" aria-pressed="false">After</button></div>
+<div class="sl"><label>Black <input type="range" id="s_a" min="10" max="150" step="10" value="100"><output id="o_a"></output></label></div>
+<pre id="code">.setting {
+  border: 1px solid rgb(0 0 0 / 10%);
+}</pre>
+<p>10% black is for borders that only group things on a white or light page. A border people need to find a control, like a text input, needs 3:1 contrast, and on a dark page use white at 10-15% instead.</p>
+<pre id="selftest" hidden></pre>
+</main>
+<script>
+const V = [{"id": "a", "from": 100, "to": 10, "unit": "%"}];
+const live = document.getElementById("live"), bB = document.getElementById("bB"), bA = document.getElementById("bA");
+function put(id, x) { live.style.setProperty("--" + id, x); const s = document.getElementById("s_" + id); s.value = x; document.getElementById("o_" + id).textContent = x + V.find(v => v.id === id).unit; }
+function state(after) {
+  live.classList.toggle("fx", after); live.classList.toggle("b4", !after);
+  bA.setAttribute("aria-pressed", after); bB.setAttribute("aria-pressed", !after);
+  V.forEach(v => put(v.id, after ? v.to : v.from));
+}
+bB.onclick = () => state(false); bA.onclick = () => state(true);
+V.forEach(v => document.getElementById("s_" + v.id).oninput = e => put(v.id, e.target.value));
+state(false);
+if (location.search.includes("selftest")) {
+  const el = document.querySelector("#live .setting");
+  const read = () => "border-top-color".split(",").map(p => getComputedStyle(el, null).getPropertyValue(p.trim())).join(" | ") + ((false) ? " | box " + Math.round(el.getBoundingClientRect().width) + "x" + Math.round(el.getBoundingClientRect().height) : "");
+  bA.click(); const a = read(); bB.click(); const b = read();
+  const t = document.getElementById("selftest"); t.hidden = false;
+  t.textContent = (a !== b && a.replace(/[| ]/g, "") !== "" ? "SELFTEST OK" : "SELFTEST FAIL") + "\nbefore: " + b + "\nafter:  " + a;
+}
+</script>
+</body>
+</html>
